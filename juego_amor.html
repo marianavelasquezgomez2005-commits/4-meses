@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuestra Historia 💜</title>
+<style>
+body {
+  margin:0;
+  font-family: 'Courier New', monospace;
+  background: linear-gradient(135deg, #e9d5ff, #fbcfe8);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.card {
+  background:#c084fc;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  width:350px;
+  box-shadow:0 0 20px rgba(0,0,0,0.2);
+  color:white;
+}
+button {
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#9333ea;
+  color:white;
+  cursor:pointer;
+  font-size:16px;
+}
+button:hover {
+  background:#7e22ce;
+}
+img {
+  width:100%;
+  border-radius:10px;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="game">
+</div>
+
+<script>
+let step = 0;
+
+const scenes = [
+  {
+    text: "🎮 Nuestra historia 💜",
+    sub: "Fiu Fiu & Fichu Fichu\n4 meses contigo… ✨",
+    img: ""
+  },
+  {
+    text: "Hace 4 meses empezó todo…",
+    sub: "Cuando apareciste en IMVU 🫶",
+    img: ""
+  },
+  {
+    text: "Cada momento contigo 💕",
+    sub: "Aunque sea a distancia… se siente real",
+    img: ""
+  },
+  {
+    text: "Mi Fiu Fiu 💜",
+    sub: "Eres lo más lindo que me ha pasado",
+    img: ""
+  },
+  {
+    text: "Para ti, Ana Karina 💖",
+    sub: "Gracias por hacerme tan feliz",
+    img: ""
+  },
+  {
+    text: "¿Seguimos esta historia juntas? 💍",
+    sub: "",
+    img: "",
+    final: true
+  }
+];
+
+function render() {
+  const g = document.getElementById("game");
+  let scene = scenes[step];
+
+  if(scene.final){
+    g.innerHTML = `
+      <h2>${scene.text}</h2>
+      <button onclick="yes()">💖 Sí, quiero</button><br>
+      <button onclick="no()">😡 No</button>
+    `;
+    return;
+  }
+
+  g.innerHTML = `
+    <h2>${scene.text}</h2>
+    <p>${scene.sub}</p>
+    <button onclick="next()">▶ Siguiente</button>
+  `;
+}
+
+function next(){
+  step++;
+  render();
+}
+
+function yes(){
+  document.getElementById("game").innerHTML = `
+    <h2>💜 Sabía que dirías que sí 💜</h2>
+    <p>Te amo muchísimo, mi Fiu Fiu ♾️</p>
+  `;
+}
+
+function no(){
+  document.getElementById("game").innerHTML = `
+    <h2>⚠️ ERROR ⚠️</h2>
+    <p>Esa opción no existe 😡💜</p>
+    <button onclick="step=5;render()">Volver</button>
+  `;
+}
+
+render();
+</script>
+
+</body>
+</html>
